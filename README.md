@@ -350,6 +350,13 @@ Three patterns across the field: most are **Claude Code only**, most need a **pa
 
 ---
 
+## Fluye ecosystem
+
+- **[awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack)**: 430 web design resources plus the `design-audit` skill (`npx skills add fluyeporlaweb/awesome-design-stack`).
+- **[Fluye Agent Kit Pro](https://fluyeporlaweb.com/kits/?src=github)**: paid packs of agent skills, design systems and templates for SEO, AEO and design work.
+- **[Sponsor a slot](https://fluyeporlaweb.com/sponsor/?src=github)**: self-serve and fully async, with public pricing. No calls.
+- **[Telegram community](https://t.me/fluyeporlaweb)**: +1.900 members, daily reviews of tools, repos and websites.
+
 ## Contributing
 
 Read [`AGENTS.md`](AGENTS.md) first; it is loaded by Codex, OpenCode, Cline, Gemini CLI, Cursor, OpenClaw and Hermes. Then read [`docs/METHODOLOGY-BRIEF.md`](docs/METHODOLOGY-BRIEF.md), the internal source of truth for skill anatomy, portability invariants and the list of things this repo must never do.

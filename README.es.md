@@ -350,6 +350,13 @@ Tres patrones en todo el sector: la mayoría son **solo para Claude Code**, casi
 
 ---
 
+## Ecosistema Fluye
+
+- **[awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack)**: 430 recursos de diseño web y la skill `design-audit` (`npx skills add fluyeporlaweb/awesome-design-stack`).
+- **[Fluye Agent Kit Pro](https://fluyeporlaweb.com/kits/?src=github)**: packs de pago con skills para agentes, sistemas de diseño y plantillas para SEO, AEO y diseño.
+- **[Patrocina un hueco](https://fluyeporlaweb.com/sponsor/?src=github)**: self-serve y 100 % asíncrono, con precios públicos. Sin llamadas.
+- **[Comunidad en Telegram](https://t.me/fluyeporlaweb)**: +1.900 miembros, reviews diarias de herramientas, repos y webs.
+
 ## Cómo contribuir
 
 Lee primero [`AGENTS.md`](AGENTS.md); lo cargan Codex, OpenCode, Cline, Gemini CLI, Cursor, OpenClaw y Hermes. Después lee [`docs/METHODOLOGY-BRIEF.md`](docs/METHODOLOGY-BRIEF.md), la fuente de verdad interna sobre anatomía de las skills, invariantes de portabilidad y la lista de cosas que este repositorio nunca debe hacer.
