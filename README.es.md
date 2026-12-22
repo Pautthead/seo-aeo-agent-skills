@@ -354,6 +354,7 @@ Tres patrones en todo el sector: la mayoría son **solo para Claude Code**, casi
 
 - **[awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack)**: 430 recursos de diseño web y la skill `design-audit` (`npx skills add fluyeporlaweb/awesome-design-stack`).
 - Parte de fluyeporlaweb, un directorio curado de herramientas IA, repos open source y agentes: explora [fluyeporlaweb.com](https://fluyeporlaweb.com/?src=github) o [envía tu proyecto](https://fluyeporlaweb.com/enviar/?src=github).
+- Recursos relacionados: [guías de SEO y AEO](https://fluyeporlaweb.com/guias/?src=github) y una [comparativa de APIs SERP](https://fluyeporlaweb.com/comparativas/serp-api/?src=github) (precios y límites) si necesitas datos de búsqueda en vivo para estas skills.
 - **[Comunidad en Telegram](https://t.me/fluyeporlaweb)**: +1.900 miembros, reviews diarias de herramientas, repos y webs.
 
 ## Cómo contribuir

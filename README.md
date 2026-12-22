@@ -354,6 +354,7 @@ Three patterns across the field: most are **Claude Code only**, most need a **pa
 
 - **[awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack)**: 430 web design resources plus the `design-audit` skill (`npx skills add fluyeporlaweb/awesome-design-stack`).
 - Part of fluyeporlaweb, a curated directory of AI tools, open-source repositories, and agents: explore [fluyeporlaweb.com](https://fluyeporlaweb.com/?src=github) or [submit your project](https://fluyeporlaweb.com/enviar/?src=github).
+- Related resources: [SEO and AEO guides](https://fluyeporlaweb.com/guias/?src=github) and a [SERP API comparison](https://fluyeporlaweb.com/comparativas/serp-api/?src=github) (pricing and limits) if you need live search data for these skills.
 - **[Telegram community](https://t.me/fluyeporlaweb)**: +1.900 members, daily reviews of tools, repos and websites.
 
 ## Contributing
