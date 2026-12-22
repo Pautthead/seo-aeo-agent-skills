@@ -353,8 +353,7 @@ Three patterns across the field: most are **Claude Code only**, most need a **pa
 ## Fluye ecosystem
 
 - **[awesome-design-stack](https://github.com/fluyeporlaweb/awesome-design-stack)**: 430 web design resources plus the `design-audit` skill (`npx skills add fluyeporlaweb/awesome-design-stack`).
-- **[Fluye Agent Kit Pro](https://fluyeporlaweb.com/kits/?src=github)**: paid packs of agent skills, design systems and templates for SEO, AEO and design work.
-- **[Sponsor a slot](https://fluyeporlaweb.com/sponsor/?src=github)**: self-serve and fully async, with public pricing. No calls.
+- Part of fluyeporlaweb, a curated directory of AI tools, open-source repositories, and agents: explore [fluyeporlaweb.com](https://fluyeporlaweb.com/?src=github) or [submit your project](https://fluyeporlaweb.com/enviar/?src=github).
 - **[Telegram community](https://t.me/fluyeporlaweb)**: +1.900 members, daily reviews of tools, repos and websites.
 
 ## Contributing
