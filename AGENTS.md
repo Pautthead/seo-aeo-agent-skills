@@ -7,7 +7,7 @@ It is the entry point. Read it, then load the relevant skill.
 
 ## What this repository is
 
-A library of **four Agent Skills** for SEO and Answer Engine Optimization (AEO) /
+A library of **five Agent Skills** for SEO and Answer Engine Optimization (AEO) /
 Generative Engine Optimization (GEO). Nothing else. No bundled app, no daemon, no
 required service.
 
@@ -26,6 +26,7 @@ activation; `references/` loads only when the skill needs it.
 | `aeo-bot-access-audit` | Can AI bots actually reach this site? | No |
 | `aeo-citability-audit` | Would this page survive being extracted and cited? | No |
 | `information-gain-analysis` | What does this page know that the SERP does not? | No |
+| `gsc-striking-distance-audit` | Which GSC queries in positions 10–30 deserve a content change? | No |
 
 ## How to invoke
 
@@ -37,6 +38,7 @@ seo-data-contract          → "check this GSC export before I act on it"
 aeo-bot-access-audit       → "can ChatGPT read my site?"
 aeo-citability-audit       → "why isn't ChatGPT citing us?"
 information-gain-analysis  → "what should this page cover that competitors don't?"
+gsc-striking-distance-audit → "which GSC queries sit in positions 10-30?"
 ```
 
 Claude Code and Hermes users may also reach the same skills as slash commands.

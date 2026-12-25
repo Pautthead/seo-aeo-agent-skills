@@ -140,7 +140,7 @@ curl -sS -o /dev/null -D - -A 'DuckAssistBot'  https://example.com/pricing
 curl -sS -o /dev/null -D - -A 'MistralAI-User' https://example.com/pricing
 ```
 
-> **Use the bare token here.** `YouBot`'s published verification page (`about.you.com/youbot/`) returned **404** when checked on 2026-10-19, so its full string is unverified. `MistralAI-User` has no published string we could locate, so the token is the only testable claim. An earlier version of this block sent a plain browser UA for the third line, which tested nothing at all — it was indistinguishable from the baseline.
+> **Use the bare token here.** `YouBot`'s published verification page (`about.you.com/youbot/`) returned **404** when checked on 2026-10-19 and again on 2026-12-25, so its full string is unverified. `MistralAI-User` has no published string we could locate, so the token is the only testable claim. An earlier version of this block sent a plain browser UA for the third line, which tested nothing at all — it was indistinguishable from the baseline.
 
 > **Do not add `Accept-Language`, `Accept-Encoding` or `Sec-Fetch-*` headers to "make it realistic".** A bare UA is the correct test: it isolates the one variable under audit. Real crawlers send a sparse request, so a rich header set makes the test *less* representative, not more.
 

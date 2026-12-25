@@ -1,39 +1,33 @@
 # SEO Data Contract — fluyeporlaweb.com
 
-**Captured:** 2026-10-20, 12:20–13:30 Madrid.
+**Captured:** 2026-12-25.
 **Subject:** fluyeporlaweb.com
-**Spend that day:** DataForSEO **$0.006** = 3 × SERP API live advanced ($0.002/task).
+**Spend that day:** none. No DataForSEO call.
 
-The run used the classifier as it stood then. The "Corrected class" column is this release's `classify()` on the same fields. It is arithmetic on those fields, not a new fetch.
+This session could not authenticate to GSC or Bing. The weekly dumps state `gsc: ok` and `bing: ok`. A pasted dump is a complete keyless input; `unavailable` does not floor the class.
 
 ## Evidence gate
 
-Datasets with `role: evidence` are fresh or observed. Labs volumes and Cloudflare analytics are `role: context` (keyword choice, unused chart). They do not pull the report to `unknown`.
+| Dataset | Newest date inside the data | Class | Role |
+|---|---|---|---|
+| GSC Performance, 28d | 2026-12-22 | fresh (age 3d, L=3) | evidence |
+| Bing Webmaster, 28d | 2026-12-22 (window end stated by the dump; daily rows not in the paste) | fresh if that date is the newest row; otherwise not scored | evidence |
+| Sitemap `sitemap-0.xml` | lastmod max 2026-12-23 | observed | evidence |
+| Page / robots / edge fetch | 2026-12-25 | observed | evidence |
+| Labs volumes | not pulled | not scored | — |
 
-| Dataset | Newest date inside the data | Class the run printed | Corrected class | Role |
-|---|---|---|---|---|
-| GSC by date, final | 2026-10-17 | fresh (age 3d, L=3) | fresh | evidence |
-| GSC page and page×query, 90d | 2026-10-19 | fresh. 50 pages, 70 rows, not truncated | fresh | evidence |
-| GSC URL Inspection | capture 2026-10-20 | observed | observed | evidence |
-| Bing rank / crawl / feeds | 2026-10-18 | fresh | fresh (age 2d, L=3) | evidence |
-| DataForSEO SERP ×3 | 2026-10-20 | observed | observed | evidence |
-| Page fetch | 2026-10-20 | observed | observed | evidence |
-| Labs volumes / KD | null | unknown | **aging** (`provider_refresh_window`, L=45, not fresh) | context |
-| Cloudflare analytics | 2026-10-20 | unknown (no source family) | **fresh** as `cdn_analytics` row date (age 0, L=1), or **observed** if read as a live dashboard | context |
+GSC window 2026-11-25 → 2026-12-22: **17** clicks, **5,019** impressions, CTR **0.34%**, average position **17.7**, **614** queries, **148** pages `[GSC · 2026-12-22]`.
 
-GSC 90-day performance was very low: a handful of impressions per ficha, maximum **10** on power-automate `[GSC · 2026-10-17]`. No other impression counts were recorded.
+Bing: **2** clicks, **177** impressions `[Bing · 2026-12-22]`.
 
-## What the old classifier got wrong on this input
+Sitemap observed 2026-12-25: **172** URLs. **162** carry `lastmod`. **10** do not: three `/apify/actors/…` URLs and `/webs/arteontools/`, `/webs/cobalt/`, `/webs/excalidraw/`, `/webs/generador-de-letras/`, `/webs/photopea/`, `/webs/squoosh/`, `/webs/swisstransfer/`. Oldest lastmod 2026-10-16, newest 2026-12-23.
 
-- Labs with no date in the payload was printed `unknown`. The documented 30–90 day window bounds the class at **aging**. It is not fresh because the query returned that day.
-- Cloudflare had no family, so missing `L` forced `unknown`. `cdn_analytics` is L=1.
-- A mixed report is gated by the weakest **evidence** source. Context sources stay on their own figures.
+## What changed since the 2026-10-20 example
 
-## Illustrative envelopes the rules now match
+- Sitemap grew from 89 URLs to 172. Ten URLs now lack `lastmod`; the October file recorded a lastmod on every URL.
+- `/sitemap.xml` now 301s to `/sitemap-index.xml`. The October 404 is closed.
+- `http://fluyeporlaweb.com/` now 301s to HTTPS. The October run left that check not scored because port 80 did not answer.
 
-These are the worked examples in `skills/seo-data-contract/references/ENVELOPE.md`, not rows from the fluyeporlaweb export. They are here because the 2026-10-20 run followed the old function and disagreed with them.
+## Figures that stay labelled
 
-- Example 5a: newest `2026-09-08`, today `2026-10-19`, truncated. Age is **41 days**, class **stale**, reason names Override B. The old text said 11 days.
-- Example 5b: Labs, no date, `provider_refresh_window`, truncated. Class **aging**, not unknown.
-- Example 5c: `dateModified` is `content_claim`, age 2d against L=1, class **aging**. The fetch is a second envelope with `date_semantics: observed`.
-- A `newest_data_date` after today is **unknown**, not fresh.
+The 197 / 76 striking-distance counts live in the weekly plan, not in a 614-row export attached to this session. They are the dump's counts, class fresh, not a recount.

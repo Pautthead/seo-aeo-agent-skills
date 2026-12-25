@@ -157,10 +157,12 @@ best available substitute for a Search Console you don't have.
   shift results. Two agents querying "the same" keyword get different SERPs and neither is wrong.
 - **It proves existence and composition, not traffic or position stability.**
 
-**Price, so it is not confused with Labs.** SERP API live advanced is **$2.00/1,000 tasks =
-$0.002/task**. A 2026-10-20 invoice for three such tasks was **$0.006**. The $0.60/1k figure is
-the ~5-minute standard queue, not the interactive rate. Labs default is $0.012/task +
-$0.00012/item; `historical_rank_overview/live` is the published 10× exception at $0.12 + $0.0012.
+**Price, so it is not confused with Labs.** Checked 2026-12-25 on the Google Organic pricing
+page: Live first SERP defaults to **$4.00/1,000 = $0.004/task** with poisoned-results
+resolution included (in force since 2026-12-21). Opt out with `resolve_poisoned_results: false`
+and the first SERP is **$2.00/1,000**. A 2026-10-20 invoice for three Live tasks was **$0.006**
+at the then-current $0.002/task rate. Labs default is $0.012/task + $0.00012/item;
+`historical_rank_overview/live` is the published 10× exception at $0.12 + $0.0012.
 
 **Freshness trust: highest** — genuinely observed, `date_semantics: observed`. Pair with repeated
 sampling before claiming a rank holds.

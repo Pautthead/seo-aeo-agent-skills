@@ -93,11 +93,11 @@ jobs:
           npx --yes skills@latest add Pautthead/seo-aeo-agent-skills --list > listing.txt 2>&1 || true
           cat listing.txt
           # The CLI's exit code is not a contract; the skill list is. Fail unless all
-          # four skills are offered by the published repository.
-          for skill in seo-data-contract aeo-bot-access-audit aeo-citability-audit information-gain-analysis; do
+          # five skills are offered by the published repository.
+          for skill in seo-data-contract aeo-bot-access-audit aeo-citability-audit information-gain-analysis gsc-striking-distance-audit; do
             if ! grep -q "$skill" listing.txt; then
               echo "::error::install listing is missing $skill"
               exit 1
             fi
           done
-          echo "All four skills offered by the published repository."
+          echo "All five skills offered by the published repository."

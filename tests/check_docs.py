@@ -7,7 +7,7 @@ Gate 3 of 3. Run from anywhere:
     python tests/check_docs.py --strict         # warnings also fail
     python tests/check_docs.py --external       # also HEAD every external URL
 
-Why this exists separately from Gate 1: Gate 1 checks the four skills against the
+Why this exists separately from Gate 1: Gate 1 checks the skills against the
 Agent Skills spec. It cannot see the README, the docs/ tree, the marketplace JSON,
 or whether a `curl` command inside a reference file is even valid shell. Every
 defect that survived to v1.0.2 lived in one of those blind spots.

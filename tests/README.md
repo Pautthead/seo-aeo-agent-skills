@@ -99,7 +99,7 @@ inert.
 ## Gate 3 — `check_docs.py`
 
 Everything Gate 1 cannot see, which is where every defect that survived to v1.0.2
-lived. Gate 1 checks four skill directories; this gate checks the repository: the
+lived. Gate 1 checks the skill directories; this gate checks the repository: the
 README pair, `docs/`, the marketplace JSON, and whether the `curl` commands printed
 inside reference files are even valid shell.
 
@@ -112,7 +112,7 @@ inside reference files are even valid shell.
 | `shellcheck -S error` on the same blocks | `bash -n` proves syntax, not correctness. Errors only: warnings and style suggestions would drown a document that is deliberately full of illustrative one-liners. Pass `--no-shellcheck` to skip it, and note that a missing shellcheck is a warning, never a silent pass. |
 | No BOM, valid UTF-8, no mojibake | `Get-Content` without `-Encoding` on Windows produced a mojibake release note during this project. Double-encoded text looks like an encoding problem to a reader and like a corrupted quote to a reviewer, and both destroy trust in the citation. |
 | `marketplace.json` parses and its skill paths exist | The marketplace file is what the installer reads. A path typo means a skill that installs for nobody, and nothing in the skill tree notices. |
-| Version is identical in five places | `marketplace.json`, four `SKILL.md` files and the README badge. Drift is how a "fixed in v1.0.3" claim ships in a v1.0.1 artefact — it happened twice here, in both directions. |
+| Version is identical across marketplace, every `SKILL.md` and the README badge | Drift is how a "fixed in v1.0.3" claim ships in a v1.0.1 artefact — it happened twice here, in both directions. |
 | EN/ES URL parity | The Spanish README claims to be a translation, not a summary. A statistic present in one language and missing in the other means one audience is reading a different article. Badge URLs are localised and are matched as pairs, not by string. |
 | `--external`: every outbound URL answers | Link rot is the only failure here that a maintainer cannot see without asking. Off by default because it needs the network and because publishers rate-limit; CI runs it weekly and opens an issue. `403`/`429`/`503` are warnings (bot blocking), `404` is an error (dead citation). Probes use `GET`, because several CDNs and affiliate redirectors answer `HEAD` with `404` and `GET` with `200`. |
 

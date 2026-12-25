@@ -6,7 +6,7 @@ compatibility: Network access optional — accepts pasted HTML when offline. No 
 metadata:
   repo: "seo-aeo-agent-skills"
   version: "1.1.0"
-  updated: "2026-10-20"
+  updated: "2026-12-25"
   keys-required: "none"
 ---
 
@@ -304,7 +304,7 @@ Full ceiling: [LIMITS.md](references/LIMITS.md).
 
 | Source | Unlocks | Keyless fallback |
 |---|---|---|
-| DataForSEO Labs `historical_rank_overview/live` ($0.12/task + $0.0012/item, the 10× Labs exception; SERP live advanced is $0.002/task; DB refresh 30–90 days) | Search rank (9.4), fan-out rank (9.3) | Report them as "not measured"; do not estimate |
+| DataForSEO Labs `historical_rank_overview/live` ($0.12/task + $0.0012/item, the 10× Labs exception; Google Organic Live default $0.004/task on 2026-12-25; DB refresh 30–90 days) | Search rank (9.4), fan-out rank (9.3) | Report them as "not measured"; do not estimate |
 | Google Search Console | Which queries surface the page at all | None needed — the audit completes without it |
 | Operator-supplied fact list | W-02 | Ask the operator, or mark N/A |
 | Server log / crawler data | Whether bots fetched the page | None — never block on this |

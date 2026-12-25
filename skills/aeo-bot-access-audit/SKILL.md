@@ -6,7 +6,7 @@ compatibility: Requires network access to the audited origin only. No API keys, 
 metadata:
   repo: "seo-aeo-agent-skills"
   version: "1.1.0"
-  updated: "2026-10-20"
+  updated: "2026-12-25"
   keys-required: "none"
 ---
 

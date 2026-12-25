@@ -6,7 +6,7 @@ compatibility: Requires network access to the SERP results being baselined. No A
 metadata:
   repo: "seo-aeo-agent-skills"
   version: "1.1.0"
-  updated: "2026-10-20"
+  updated: "2026-12-25"
   keys-required: "none"
 ---
 
@@ -56,7 +56,7 @@ The end product is **not a score**. It is a worklist.
 |---|---|---|
 | Target query | Yes | User supplies verbatim |
 | Target URL or page text | Yes | User pastes or you fetch it |
-| Web access to top results | Yes | Web search or HTTP GET. A SERP API is optional and costs money. DataForSEO SERP live advanced was **$0.002/task** on 2026-10-20. Say the cost before any paid call. Lite mode: at most 3 paid SERP calls, and only if the user asked |
+| Web access to top results | Yes | Web search or HTTP GET. A SERP API is optional and costs money. DataForSEO Google Organic Live default was **$0.004/task** on 2026-12-25 ($0.002 if poisoned-results resolution is off). Say the cost before any paid call. Lite mode: at most 3 paid SERP calls, and only if the user asked |
 | Search Console / rank data | No | Optional. Used only to corroborate, never to score |
 | Paid API | No | Not required. See [SCORING.md](references/SCORING.md) |
 

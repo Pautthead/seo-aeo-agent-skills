@@ -6,7 +6,7 @@ compatibility: No dependencies, no API keys, no network required. Runs fully off
 metadata:
   repo: "seo-aeo-agent-skills"
   version: "1.1.0"
-  updated: "2026-10-20"
+  updated: "2026-12-25"
   keys-required: "none"
 ---
 
@@ -309,9 +309,9 @@ None required. Nothing in this skill needs a paid tool.
   - Labs `dataforseo_labs/google/*/live`: **$0.012/task + $0.00012/item**. Database refresh
     **30–90 days**. Not real-time. `historical_rank_overview/live` is a different Labs call at
     **$0.12/task + $0.0012/item** (the published 10× exception, not a typo of the default).
-  - SERP API live advanced: headline **$2.00/1,000** = **$0.002/task**. A 2026-10-20 invoice for
-    fluyeporlaweb.com was **$0.006 for 3 tasks**. The $0.60/1k figure is the ~5-minute standard
-    queue and is not the interactive rate.
+  - SERP API live, Google Organic, checked 2026-12-25: default first SERP **$4.00/1,000**
+    (**$0.004/task**), poisoned-results check included since 2026-12-21. Opt out with
+    `resolve_poisoned_results: false` for **$2.00/1,000**. Detail in `references/SOURCES.md`.
   - Max 700 keywords per `keyword_overview` task, max 1,000 items per response, 2,000 calls/min,
     30 concurrent.
 - **Ahrefs / Semrush** — index-derived, useful for competitive context, never a source of truth about
