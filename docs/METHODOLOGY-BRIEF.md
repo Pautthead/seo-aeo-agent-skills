@@ -402,7 +402,7 @@ Pricing, Labs Google (live-only, no queue): **$0.012/task + $0.00012/item**, def
 
 Limits that bite agents: max **700 keywords** per `keyword_overview` task, max **1000 items** per response, 2000 calls/min, 30 concurrent, 1 task per live call. Database refresh cycle is **30–90 days** — do not present Labs output as real-time.
 
-**Pricing trap to document.** SERP API headline rates are $2.00/1k live, $1.20/1k priority, $0.60/1k standard. The $0.60 figure is the standard queue, which takes ~5 minutes. For an interactive agent that is not an equivalent product, so **$2.00 is the honest comparison**. State this whenever a rate is quoted.
+**Pricing trap to document.** Checked 2026-12-25: Google Organic Live first SERP defaults to $4.00/1k because poisoned-results resolution is included (since 2026-12-21). Opt-out Live is $2.00/1k. Standard queue default first SERP is $1.20/1k and is slower. Quote the default Live rate unless the task turns the check off.
 
 Referral link, used wherever the README recommends DataForSEO: `https://fluyeporlaweb.com/go/dataforseo/` with a short disclosure ("affiliate link" / "enlace de afiliado"). Do not revert this to a bare `try.dataforseo.com` URL.
 

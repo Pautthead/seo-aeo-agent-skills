@@ -1,8 +1,8 @@
-# Worked examples — fluyeporlaweb.com, 2026-10-20
+# Worked examples — fluyeporlaweb.com, 2026-12-25
 
-These four reports are the audit run against [fluyeporlaweb.com](https://fluyeporlaweb.com) on 2026-10-20, between 12:20 and 13:30 Madrid. Every number is from that run. Nothing here is a forecast, and nothing was filled in to make a table look complete.
+These five reports are the audit run against [fluyeporlaweb.com](https://fluyeporlaweb.com) on 2026-12-25. GSC and Bing figures come from the weekly dumps for 2026-11-25 → 2026-12-22 (newest date inside the data: 2026-12-22). HTML, robots, sitemap and edge checks are live fetches that day. Every number is from that run. Nothing here is a forecast.
 
-Where a later rule changes a score, the file prints both: the number the run produced, and the number you get by applying the rule in this release to the same stated facts.
+The 2026-10-20 reports are superseded by these files. Sitemap size that day was 89 URLs; this run counted 172.
 
 | Skill | File |
 |---|---|
@@ -10,3 +10,4 @@ Where a later rule changes a score, the file prints both: the number the run pro
 | `aeo-bot-access-audit` | [aeo-bot-access-audit-fluyeporlaweb.md](aeo-bot-access-audit-fluyeporlaweb.md) |
 | `aeo-citability-audit` | [aeo-citability-audit-fluyeporlaweb.md](aeo-citability-audit-fluyeporlaweb.md) |
 | `information-gain-analysis` | [information-gain-analysis-fluyeporlaweb.md](information-gain-analysis-fluyeporlaweb.md) |
+| `gsc-striking-distance-audit` | [gsc-striking-distance-audit-fluyeporlaweb.md](gsc-striking-distance-audit-fluyeporlaweb.md) · [CSV](gsc-striking-distance-audit-fluyeporlaweb.csv) |

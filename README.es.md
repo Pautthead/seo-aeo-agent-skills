@@ -6,12 +6,12 @@ Skills respaldadas por evidencia para Claude Code, Codex, Cursor, OpenCode, **Gr
 npx skills add Pautthead/seo-aeo-agent-skills
 ```
 
-> **Fuentes verificadas por última vez el 2026-10-19.** Estas estadísticas caducan en semanas. Cada estadística de este README enlaza a su fuente primaria; la tabla de verificación está en [`docs/SOURCE-VERIFICATION.md`](docs/SOURCE-VERIFICATION.md).
+> **Fuentes verificadas por última vez el 2026-12-25.** Estas estadísticas caducan en semanas. Cada estadística de este README enlaza a su fuente primaria; la tabla de verificación está en [`docs/SOURCE-VERIFICATION.md`](docs/SOURCE-VERIFICATION.md).
 
 [![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue.svg)](LICENSE)
 [![Instalación](https://img.shields.io/badge/instalar-npx%20skills-8a2be2.svg)](https://www.npmjs.com/package/skills)
 [![Claves de API](https://img.shields.io/badge/claves%20de%20API-ninguna%20requerida-brightgreen.svg)](skills/)
-[![Skills](https://img.shields.io/badge/skills-4-orange.svg)](skills/)
+[![Skills](https://img.shields.io/badge/skills-5-orange.svg)](skills/)
 [![Release](https://img.shields.io/badge/release-v1.1.0-informational.svg)](https://github.com/Pautthead/seo-aeo-agent-skills/releases)
 
 ---
@@ -26,19 +26,16 @@ Pídele al agente:
 
 > Ejecuta `aeo-bot-access-audit` sobre https://fluyeporlaweb.com
 
-Una ejecución real del 2026-10-20, acortada. Los cuatro informes completos están en [`examples/`](examples/).
+Una ejecución real del 2026-12-25, acortada. Los cinco informes completos están en [`examples/`](examples/).
 
 ```
 # Bot Access Audit — fluyeporlaweb.com
-Date: 2026-10-20 · Method: keyless (curl)
+Date: 2026-12-25 · Method: keyless (curl)
 
-Verdict (esa ejecución): OPEN — 100/100
-robots.txt 200, User-agent: * Allow: /. Edge: 16 user-agents × 5 páginas, todas 200,
-los mismos bytes que el navegador. Sin cf-mitigated, sin challenge.
-
-Repuntuado con la regla 11 (esta versión): 95/100, sigue OPEN.
-ClaudeBot está permitido y Claude-SearchBot no tiene grupo: −5 una vez.
-El 95 es la regla nueva aplicada a ese hecho. La ejecución del 2026-10-20 imprimió 100.
+Verdict: OPEN — 100/100
+robots.txt 200, User-agent: * Allow: /. Claude-SearchBot y Claude-User
+tienen grupo Allow propio. Edge: 16 user-agents × 5 páginas, todas 200.
+Sitemap: 172 URLs.
 ```
 
 | Skill | Ejemplo |
@@ -47,8 +44,9 @@ El 95 es la regla nueva aplicada a ese hecho. La ejecución del 2026-10-20 impri
 | `aeo-bot-access-audit` | [examples/aeo-bot-access-audit-fluyeporlaweb.md](examples/aeo-bot-access-audit-fluyeporlaweb.md) |
 | `aeo-citability-audit` | [examples/aeo-citability-audit-fluyeporlaweb.md](examples/aeo-citability-audit-fluyeporlaweb.md) |
 | `information-gain-analysis` | [examples/information-gain-analysis-fluyeporlaweb.md](examples/information-gain-analysis-fluyeporlaweb.md) |
+| `gsc-striking-distance-audit` | [examples/gsc-striking-distance-audit-fluyeporlaweb.md](examples/gsc-striking-distance-audit-fluyeporlaweb.md) |
 
-## Las cuatro skills
+## Las cinco skills
 
 | Skill | La pregunta que responde | ¿Necesita claves? |
 |---|---|---|
@@ -56,6 +54,7 @@ El 95 es la regla nueva aplicada a ese hecho. La ejecución del 2026-10-20 impri
 | [`aeo-bot-access-audit`](skills/aeo-bot-access-audit/SKILL.md) | ¿Pueden los bots de IA llegar realmente a este sitio? | No (solo `curl`) |
 | [`aeo-citability-audit`](skills/aeo-citability-audit/SKILL.md) | ¿Sobreviviría esta página a ser extraída y citada? | No |
 | [`information-gain-analysis`](skills/information-gain-analysis/SKILL.md) | ¿Qué sabe esta página que el SERP no sabe? | No |
+| [`gsc-striking-distance-audit`](skills/gsc-striking-distance-audit/SKILL.md) | ¿Qué consultas de GSC en posiciones 10–30 merecen un cambio de contenido? | No |
 
 Estas skills puntúan las mismas páginas para un segundo trabajo: que sean **extraídas, citadas y atribuidas** dentro de una respuesta sintetizada.
 
@@ -101,7 +100,7 @@ El flujo termina con código 0. El informe parece correcto. Cada número que con
 
 ---
 
-## Las cuatro skills en detalle
+## Las cinco skills en detalle
 
 ### `seo-data-contract` — frescura y procedencia antes del análisis
 
@@ -156,6 +155,10 @@ Dos reglas rigen la puntuación:
 
 1. **La posición aporta cero puntos.** El estudio de On-Page.ai sobre 150 páginas en top-3 encontró la posición *sin relación* con la puntuación dentro del top 3, mientras que las páginas con 15+ puntos de datos únicos promediaban 62,1 frente a 40,2 de las páginas con 0–1. Puntuar aquí la posición blanquearía una señal probadamente buena dentro de una etiqueta llamada ganancia de información. (Investigación de proveedor (*vendor research*): On-Page.ai vende un producto de puntuación y este Information Gain Score es su propia métrica.)
 2. **El recuento es determinista; el juicio de significado no.** «¿Este número informa o es relleno?» es un juicio sobre el significado. La skill lo informa como juicio, nunca como medición, e incluye un bloque de divulgación obligatorio.
+
+### `gsc-striking-distance-audit` — consultas que ya están en posiciones 10–30
+
+Toma una exportación de Search Console de 28 días, se queda con las posiciones medias 10–30, lee el HTML en vivo, agrupa por URL canónica para no briefar dos páginas por la misma consulta, y escribe un CSV (`Palabra clave`, `Posición`, `Impresiones`, `Clics`, `URL de la página objetivo`, `Recomendación de contenido`, `Contenido sugerido`, `Prioridad`). La banda, la ventana y los cortes de prioridad son juicios, etiquetados como tales. Basta un CSV pegado.
 
 ---
 
@@ -263,11 +266,11 @@ Una asimetría que conviene conocer: los recuperadores que resumen (`web_fetch` 
 
 ## Datos de pago opcionales — DataForSEO
 
-Nada de este repositorio requiere nada de esto. Las cuatro skills se completan sin credenciales. Esta sección existe porque una carencia — datos de posición en el SERP, para los dos factores mejor puntuados — no tiene equivalente gratuito, y porque aquí los precios tienen una trampa que conviene conocer.
+Nada de este repositorio requiere nada de esto. Las cinco skills se completan sin credenciales. Esta sección existe porque una carencia — datos de posición en el SERP, para los dos factores mejor puntuados — no tiene equivalente gratuito, y porque aquí los precios tienen una trampa que conviene conocer.
 
 Este enlace es un enlace de afiliado: podemos obtener una comisión si te registras. DataForSEO aparece porque son los datos masivos de SERP/keywords más baratos que encontramos, no porque sea necesario. No es un aval de la calidad de sus datos: la advertencia de frescura de abajo es real y es suya.
 
-Precios comprobados el 2026-10-19 en [dataforseo.com/pricing](https://dataforseo.com/pricing). El precio de un proveedor cambia sin aviso; verifícalo antes de presupuestar.
+Precios comprobados el 2026-12-25 en [dataforseo.com/pricing](https://dataforseo.com/pricing) y en la [página de Google Organic SERP](https://dataforseo.com/pricing/google-serp/google-organic-serp-api). El precio de un proveedor cambia sin aviso; verifícalo antes de presupuestar.
 
 | Endpoint | Precio | Notas |
 |---|---|---|
@@ -275,9 +278,9 @@ Precios comprobados el 2026-10-19 en [dataforseo.com/pricing](https://dataforseo
 | `historical_rank_overview/live` | $0.12/tarea + $0.0012/ítem | Desbloquea la posición de búsqueda y el fan-out rank en la auditoría de citabilidad |
 | `historical_serps/live` | $0.00012/SERP | |
 | `search_intent/live` | $0.012/tarea + $0.00012/keyword | |
-| SERP API (cifra principal) | **$2.00 / 1k live** · $1.20 / 1k priority · $0.60 / 1k standard | Mira la trampa |
+| SERP API, Google Organic | **$4.00 / 1k live** por defecto · $2.40 / 1k priority · $1.20 / 1k standard | Primera SERP, con la comprobación de resultados envenenados incluida desde el 2026-12-21 |
 
-> **Trampa de precios.** La tarifa principal de **$0.60/1k** es la cola *standard*, que tarda unos **5 minutos**. Para un agente interactivo no es un producto equivalente, así que **$2.00/1k live es la comparación honesta**. Cotizamos $2.00 en todas partes.
+> **Trampa de precios.** La primera SERP Live por defecto cuesta **$4.00/1k** porque incluye la comprobación de resultados envenenados. Con `resolve_poisoned_results: false` esa primera SERP baja a **$2.00/1k**. La cola standard es más lenta y más barata. Cotiza la tarifa Live por defecto salvo que la tarea desactive la comprobación.
 
 **El refresco de la base de datos es de 30 a 90 días.** Nunca presentes la salida de Labs como tiempo real.
 
@@ -332,19 +335,19 @@ Carencias documentadas, desde [`docs/METHODOLOGY-BRIEF.md`](docs/METHODOLOGY-BRI
 
 ## Dónde encaja esto
 
-Contexto honesto, no un ataque competitivo. Varios de estos repositorios son buenos, y algunos son más amplios que este. Estrellas a fecha de 2026-10-19.
+Contexto honesto, no un ataque competitivo. Varios de estos repositorios son buenos, y algunos son más amplios que este. Estrellas a fecha de 2026-12-25.
 
 | Repo | ★ | Lo que hace bien |
 |---|---|---|
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 55k | Amplitud en marketing; sus propias limitaciones autodocumentadas son la práctica que aquí se toma prestada |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | 35k | El instalador `npx skills` por el que se distribuye este repositorio. Infraestructura, no SEO |
-| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 19k | Superficie de SEO para Claude Code, muy completa |
-| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | 11k | Lo más parecido a un conjunto de skills GEO dedicado |
-| [TheCraigHewitt/seomachine](https://github.com/TheCraigHewitt/seomachine) | 7,5k | Cobertura amplia de SEO técnico |
-| [Ryze-AI-Adgent/open-seo-mcp-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills) | 6k | Datos en vivo vía MCP out of the box |
-| [nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) | 4k | Auditorías opinadas y decididas |
-| [seranking/seo-skills](https://github.com/seranking/seo-skills) | 175 | Skills individuales limpias y bien delimitadas, con ejecuciones reales de ejemplo |
-| [inhouseseo/superseo-skills](https://github.com/inhouseseo/superseo-skills) | 360 | Estrictamente sin claves, metodología nombrada, conjunto de reglas anti-slop |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | 68k | Amplitud en marketing; sus propias limitaciones autodocumentadas son la práctica que aquí se toma prestada |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills) | 45k | El instalador `npx skills` por el que se distribuye este repositorio. Infraestructura, no SEO |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | 37k | Superficie de SEO para Claude Code, muy completa |
+| [zubair-trabzada/geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude) | 12k | Lo más parecido a un conjunto de skills GEO dedicado |
+| [TheCraigHewitt/seomachine](https://github.com/TheCraigHewitt/seomachine) | 7,7k | Cobertura amplia de SEO técnico |
+| [Ryze-AI-Adgent/open-seo-mcp-claude-skills](https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills) | 13k | Datos en vivo vía MCP out of the box |
+| [nowork-studio/notfair-plugin](https://github.com/nowork-studio/notfair-plugin) | 4,4k | Auditorías opinadas y decididas |
+| [seranking/seo-skills](https://github.com/seranking/seo-skills) | 237 | Skills individuales limpias y bien delimitadas, con ejecuciones reales de ejemplo |
+| [inhouseseo/superseo-skills](https://github.com/inhouseseo/superseo-skills) | 451 | Estrictamente sin claves, metodología nombrada, conjunto de reglas anti-slop |
 
 Tres patrones en todo el sector: la mayoría son **solo para Claude Code**, casi todas necesitan una **suscripción de pago** para los datos en vivo, y pocas documentan sus propios límites. Donde ellos son más fuertes —amplitud, datos de SERP en vivo, cobertura de frameworks— la hoja de ruta de arriba es la respuesta.
 

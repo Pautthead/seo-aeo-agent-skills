@@ -1,3 +1,34 @@
+# Source Verification — pass 2 (2026-12-25), then pass 1
+
+Pass 2 re-reads the living citations. Pass 1 below is unchanged: it is the 2026-10-19 record.
+
+**Verified:** 2026-12-25. A source that returned 403, a captcha, or a challenge is **unreachable in this pass**, not verified and not contradicted.
+
+| Source | Result on 2026-12-25 |
+|---|---|
+| Ahrefs llms.txt study, `ahrefs.com/blog/llmstxt-study/` | **Still consistent.** June 15, 2026; 137,210 domains; 28% publish; 97% of files received zero requests |
+| CueScout, `cuescout.com/blog/does-llms-txt-work` | **Still consistent.** 537 vendors; 24.3% vs 21.8%; Fisher p=0.53; none of 708 cited links pointed at llms.txt; 15 October 2026 |
+| SE Ranking, `seranking.com/blog/llms-txt/` | **Still consistent.** Oct 15, 2026; nearly 300,000 domains; 10.13% |
+| Otterly llms.txt experiment | **Still consistent.** Page fetched; 62,100 visits, 84 hits, ~0.1%, "No positive correlation" present |
+| Otterly reddit-geo-2026 | **Unreachable as the article.** `curl -L` landed on the blog index |
+| Search Engine Land 10-site test | **Unreachable.** HTTP 403 |
+| On-Page.ai information-gain study | **Still consistent.** 40.2 / 62.1 / 54.4 / 55.1; "Within the top 3, position was unrelated to the score"; Eric Lancheres; 2026-06-12 |
+| Google AI optimization guide | **Still consistent.** Mythbusting llms.txt sentences still on the page |
+| arXiv 2605.25517 | **Still consistent.** Abstract still states six LLMs, 252,000 trials, price and timestamp |
+| OpenAI bots | **Still consistent.** OAI-SearchBot/1.4, GPTBot/1.4, ChatGPT-User/1.0 |
+| Perplexity bots, `docs.perplexity.ai/guides/bots` | **Changed.** Published example strings are now `Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)` and the matching `Perplexity-User` string. The 2026-10-19 AppleWebKit copy, including the unbalanced parenthesis, is no longer what the vendor page shows. `CRAWLERS.md` updated |
+| DataForSEO Google Organic pricing | **Changed.** Since 2026-12-21 the default Live first SERP is **$4.00/1k** ($0.004/task) with poisoned-results resolution included. Opt-out Live remains **$2.00/1k**. Standard default first SERP is **$1.20/1k**. The October README headline `$2.00/1k live` is no longer the default |
+| YouBot verification page | **Still 404** |
+| `claude.com/crawling/bots.json` | **Reachable**, HTTP 200 |
+| Anthropic crawler support article | **Reachable** on `support.claude.com` |
+| Zenodo DOIs `10.5281/zenodo.23018429` and `10.5281/zenodo.23128812` | **Unreachable.** HTTP 403 |
+| Muck Rack "What is AI Reading" | **Unreachable.** HTTP 403 |
+| GitHub star counts | **Updated** in the README tables, stamped 2026-12-25. `Ryze-AI-Adgent/open-seo-mcp-skills` redirects to `open-seo-mcp-claude-skills` (13,154 stars) |
+
+Star counts read from the GitHub API on 2026-12-25: marketingskills 68,362; claude-seo 36,819; vercel-labs/skills 45,007; geo-seo-claude 12,473; seomachine 7,700; notfair-plugin 4,441; seo-skills 237; superseo-skills 451; open-seo-mcp-claude-skills 13,154.
+
+---
+
 # Source Verification — pass 1
 
 > **Status: every finding below was actioned in v1.0.1.** This document is the record of what was wrong *before* that release, kept public because overwriting it would hide the failure. Headings like "Must change" and verdicts like "NOT FOUND" describe the **v1.0.0 state, not open defects**. As of 2026-10-19 nothing listed here remains unresolved: each item was corrected, re-attributed, or removed outright.

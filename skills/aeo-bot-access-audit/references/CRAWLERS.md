@@ -192,12 +192,13 @@ If you see a token like `Copilot` or `bingbot` used for answer retrieval on a sp
 | `Perplexity-User` | **U** | User-initiated fetch. ⚠️ Perplexity documents this as user-requested, but it can still appear in cited answer sources. Treat blocking it as an **R-class** risk, not a free win. | **Allow** |
 
 UA strings **as published by Perplexity** in `https://docs.perplexity.ai/guides/bots`,
-copied 2026-10-19. Note that Perplexity's own `PerplexityBot` string contains an
-**unbalanced parenthesis** — `(KHTML, like Gecko;`. Copy it verbatim or it will not match:
+copied 2026-12-25. The vendor labels them examples and says the version number may change.
+The 2026-10-19 copy used an AppleWebKit string with an unbalanced parenthesis; that is no
+longer what the page publishes.
 
 ```
-PerplexityBot:  Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)
-Perplexity-User: Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)
+PerplexityBot:  Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)
+Perplexity-User: Mozilla/5.0 (compatible; Perplexity-User/1.0; +https://perplexity.ai/perplexity-user)
 ```
 
 **The two tokens carry different verification addresses.** `PerplexityBot` is
@@ -313,7 +314,7 @@ Explicit allowlines for the retrieval bots are **not required** if no `Disallow`
 | Google tokens | Google Search Central crawling documentation | vendor, current | vendor-documented tokens |
 | Google UA strings | Google publishes full strings for most crawlers (Google section above). Exceptions: `Google-Extended` has no UA; the Chrome version in `Google-Agent` is the placeholder `W.X.Y.Z` | vendor page | vendor-published, with those exceptions |
 | Perplexity tokens | Perplexity crawler documentation — `https://docs.perplexity.ai/guides/bots` | vendor, current | vendor-documented |
-| Perplexity UA strings | Same page, copied 2026-10-19 | 2026-10-19 | vendor-published (note the unbalanced parenthesis) |
+| Perplexity UA strings | Same page, copied 2026-12-25 | 2026-12-25 | vendor-published examples; version may change |
 | Bingbot feeds Copilot | Microsoft Bing Webmaster documentation | vendor, current | vendor claim, not independently measured |
 | Training-crawl verdict | No consensus. Recommendation in this file is a judgement call, stated as one. | — | **judgement, not evidence** |
 | "GPTBot powers ChatGPT Search" | **False.** Contradicts OpenAI's own docs. | — | known-bad source; discard any table repeating it |
