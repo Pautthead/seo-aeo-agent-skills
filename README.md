@@ -14,6 +14,9 @@ npx skills add Pautthead/seo-aeo-agent-skills
 [![Skills](https://img.shields.io/badge/skills-5-orange.svg)](skills/)
 [![Release](https://img.shields.io/badge/release-v1.1.0-informational.svg)](https://github.com/Pautthead/seo-aeo-agent-skills/releases)
 
+> **Sponsors:** support this project or get featured at [fluyeporlaweb.com/sponsor](https://fluyeporlaweb.com/sponsor/).
+> Recommended tool (affiliate link): [DataForSEO](https://fluyeporlaweb.com/go/dataforseo/).
+
 ---
 
 ## Quick start
