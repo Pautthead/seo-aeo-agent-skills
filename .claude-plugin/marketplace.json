@@ -11,7 +11,7 @@
     {
       "name": "seo-aeo",
       "source": "./",
-      "description": "Five verifiable skills for SEO and Answer Engine Optimization: input freshness contract, AI bot access audit, citability audit, information gain analysis, GSC striking-distance audit.",
+      "description": "Six verifiable skills for SEO and Answer Engine Optimization: input freshness contract, AI bot access audit, citability audit, information gain analysis, GSC striking-distance audit, lost URL redirect audit.",
       "license": "Apache-2.0",
       "keywords": [
         "seo",
@@ -30,7 +30,8 @@
         "./skills/aeo-bot-access-audit",
         "./skills/aeo-citability-audit",
         "./skills/information-gain-analysis",
-        "./skills/gsc-striking-distance-audit"
+        "./skills/gsc-striking-distance-audit",
+        "./skills/lost-url-redirect-audit"
       ]
     }
   ]

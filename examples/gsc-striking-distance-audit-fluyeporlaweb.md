@@ -54,9 +54,41 @@ Alta 4 · Media 6 · Baja 2.
 
 The verified export is [`gsc-striking-distance-audit-fluyeporlaweb.csv`](gsc-striking-distance-audit-fluyeporlaweb.csv). Header matches the skill. One row per canonical opportunity.
 
+## CTR top 10 — 2027-01-01
+
+The 2026-12-25 run above stays as the striking-distance half. This section is the CTR mode, run on 2027-01-01.
+
+This session could not re-pull GSC. The figures below were typed in the request that asked for this mode. No window and no newest date were attached. Class: **unknown**. The skill does not treat them as a current export. Live HTML was fetched the same day and is `observed`.
+
+| URL | Impr | Pos | CTR | Filter if the typed figures were a dated export |
+|---|---:|---:|---:|---|
+| `/herramientas/zernio/` | 360 | 6.6 | 0.3% | would keep: position 1–10, ≥50 impressions, CTR < 1% |
+| `/herramientas/gemini/` | 107 | 4.8 | 0 clicks | would keep: 0/107 = 0% CTR |
+
+Cuts are the skill's judgement calls.
+
+### Live title and meta — `[HTML · observed 2027-01-01]`
+
+`/herramientas/zernio/` returned `200`. Title: `Zernio: qué es, precios y alternativa a su API de redes`. Meta: `Zernio es una API para programar y publicar en redes. 2 cuentas gratis, desde 6 $/mes por cuenta y alternativa Ayrshare o Postiz (16 oct 2026).` JSON-LD `dateModified`: `2026-12-22`. Visible copy still says the provider page was consulted on 16 October 2026.
+
+`/herramientas/gemini/` returned `200`. Title: `Gemini: casos de uso con IA de Google y prompts listos`. Meta: `Gemini, modelo multimodal de Google para texto, audio y hojas de cálculo. Casos de uso en español con prompts listos, qué revisar antes de usarlo.` No date in the title or the meta. Visible facts: plan gratis `Sí`; precio desde `Consulta la web oficial`.
+
+### Proposals
+
+Proposals use only facts the live HTML contains. Google may rewrite the title link and the snippet. No CTR lift is forecast.
+
+| URL | Title propuesto | Meta propuesta |
+|---|---|---|
+| `/herramientas/zernio/` | Zernio: API de redes, 2 cuentas gratis, desde 6 $/mes | Zernio programa y publica en redes. 2 cuentas gratis, desde 6 $/mes por cuenta. Alternativas Ayrshare o Postiz. Página actualizada 2026-12-22. |
+| `/herramientas/gemini/` | Gemini: casos de uso, plan gratis, prompts listos | Gemini, modelo multimodal de Google para texto, audio y hojas de cálculo. Plan gratis: sí. Casos de uso en español con prompts listos. |
+
+Zernio's proposal replaces the 16 oct 2026 meta date with `dateModified` 2026-12-22, which the live HTML states. Gemini's HTML states no date, so the proposal does not invent one. Adding a date there is a content change, not a snippet edit.
+
 ## What this run cannot say
 
 - Average position is not a rank tracker.
 - The dump has no query×page grain in this session, so landing URLs are the CSV targets after a live canonical check.
 - Bing is context only: Squoosh 21 impressions at position 7.0 `[Bing · 2026-12-22]`. It does not change the GSC band.
 - No traffic forecast. A content gap is not a ranking prediction.
+- The CTR figures typed on 2027-01-01 have no newest date. They illustrate the filter; they are not a current GSC finding.
+- A proposed title or meta is not the string Google will show.

@@ -19,6 +19,10 @@ Read `<link rel="canonical" href="...">` from `page.html`. If the tag is absent,
 
 Two GSC URLs with the same canonical are one candidate.
 
+## Title and meta
+
+For CTR top 10, quote `<title>` and `<meta name="description" content="...">` from `page.html`. If the meta tag is absent, record `meta missing`. A date printed in the meta is part of the quote. Re-fetch before repeating a title or meta from a previous CSV.
+
 ## Coverage
 
 A query is covered when the live HTML contains the query or an obvious inflection in the title, H1, a heading, or visible body text. Search the raw body **and** the visible text: an `href` can contain a path the visible page never names.

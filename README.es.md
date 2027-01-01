@@ -11,7 +11,7 @@ npx skills add Pautthead/seo-aeo-agent-skills
 [![Licencia: Apache-2.0](https://img.shields.io/badge/licencia-Apache--2.0-blue.svg)](LICENSE)
 [![Instalación](https://img.shields.io/badge/instalar-npx%20skills-8a2be2.svg)](https://www.npmjs.com/package/skills)
 [![Claves de API](https://img.shields.io/badge/claves%20de%20API-ninguna%20requerida-brightgreen.svg)](skills/)
-[![Skills](https://img.shields.io/badge/skills-5-orange.svg)](skills/)
+[![Skills](https://img.shields.io/badge/skills-6-orange.svg)](skills/)
 [![Release](https://img.shields.io/badge/release-v1.1.0-informational.svg)](https://github.com/Pautthead/seo-aeo-agent-skills/releases)
 
 > **Sponsors:** apoya este proyecto o aparece destacado en [fluyeporlaweb.com/sponsor](https://fluyeporlaweb.com/sponsor/).
@@ -29,7 +29,7 @@ Pídele al agente:
 
 > Ejecuta `aeo-bot-access-audit` sobre https://fluyeporlaweb.com
 
-Una ejecución real del 2026-12-25, acortada. Los cinco informes completos están en [`examples/`](examples/).
+Una ejecución real del 2026-12-25, acortada. Los informes de ejemplo están en [`examples/`](examples/).
 
 ```
 # Bot Access Audit — fluyeporlaweb.com
@@ -48,8 +48,9 @@ Sitemap: 172 URLs.
 | `aeo-citability-audit` | [examples/aeo-citability-audit-fluyeporlaweb.md](examples/aeo-citability-audit-fluyeporlaweb.md) |
 | `information-gain-analysis` | [examples/information-gain-analysis-fluyeporlaweb.md](examples/information-gain-analysis-fluyeporlaweb.md) |
 | `gsc-striking-distance-audit` | [examples/gsc-striking-distance-audit-fluyeporlaweb.md](examples/gsc-striking-distance-audit-fluyeporlaweb.md) |
+| `lost-url-redirect-audit` | [examples/lost-url-redirect-audit-fluyeporlaweb.md](examples/lost-url-redirect-audit-fluyeporlaweb.md) |
 
-## Las cinco skills
+## Las seis skills
 
 | Skill | La pregunta que responde | ¿Necesita claves? |
 |---|---|---|
@@ -58,6 +59,7 @@ Sitemap: 172 URLs.
 | [`aeo-citability-audit`](skills/aeo-citability-audit/SKILL.md) | ¿Sobreviviría esta página a ser extraída y citada? | No |
 | [`information-gain-analysis`](skills/information-gain-analysis/SKILL.md) | ¿Qué sabe esta página que el SERP no sabe? | No |
 | [`gsc-striking-distance-audit`](skills/gsc-striking-distance-audit/SKILL.md) | ¿Qué consultas de GSC en posiciones 10–30 merecen un cambio de contenido? | No |
+| [`lost-url-redirect-audit`](skills/lost-url-redirect-audit/SKILL.md) | ¿Qué páginas de GSC con impresiones dan ahora 404 o redirigen a un hub genérico? | No |
 
 Estas skills puntúan las mismas páginas para un segundo trabajo: que sean **extraídas, citadas y atribuidas** dentro de una respuesta sintetizada.
 
@@ -103,7 +105,7 @@ El flujo termina con código 0. El informe parece correcto. Cada número que con
 
 ---
 
-## Las cinco skills en detalle
+## Las seis skills en detalle
 
 ### `seo-data-contract` — frescura y procedencia antes del análisis
 
@@ -162,6 +164,12 @@ Dos reglas rigen la puntuación:
 ### `gsc-striking-distance-audit` — consultas que ya están en posiciones 10–30
 
 Toma una exportación de Search Console de 28 días, se queda con las posiciones medias 10–30, lee el HTML en vivo, agrupa por URL canónica para no briefar dos páginas por la misma consulta, y escribe un CSV (`Palabra clave`, `Posición`, `Impresiones`, `Clics`, `URL de la página objetivo`, `Recomendación de contenido`, `Contenido sugerido`, `Prioridad`). La banda, la ventana y los cortes de prioridad son juicios, etiquetados como tales. Basta un CSV pegado.
+
+Un segundo modo, CTR top 10, se queda con las posiciones 1–10 con al menos 50 impresiones y CTR inferior al 1 %, y propone reescribir title y meta citando una fecha y un beneficio concreto que ya están en la página en vivo. Esos tres cortes también son juicios. Google puede reescribir el title link y el snippet.
+
+### `lost-url-redirect-audit` — páginas que aún tienen impresiones y ya no sirven la URL
+
+Cruza el informe de páginas de GSC de los últimos 28 días con una comprobación HTTP en vivo que registra el primer código, no solo el `200` final. Se queda con las URL que dan `404` o redirigen a un hub genérico, y escribe una acción por URL: restaurar la página, apuntar un `301` específico a una URL equivalente, o dejar la respuesta actual. La ventana de 28 días y la prueba de hub son juicios. Basta un CSV de páginas pegado.
 
 ---
 
@@ -269,7 +277,7 @@ Una asimetría que conviene conocer: los recuperadores que resumen (`web_fetch` 
 
 ## Datos de pago opcionales — DataForSEO
 
-Nada de este repositorio requiere nada de esto. Las cinco skills se completan sin credenciales. Esta sección existe porque una carencia — datos de posición en el SERP, para los dos factores mejor puntuados — no tiene equivalente gratuito, y porque aquí los precios tienen una trampa que conviene conocer.
+Nada de este repositorio requiere nada de esto. Las seis skills se completan sin credenciales. Esta sección existe porque una carencia — datos de posición en el SERP, para los dos factores mejor puntuados — no tiene equivalente gratuito, y porque aquí los precios tienen una trampa que conviene conocer.
 
 Este enlace es un enlace de afiliado: podemos obtener una comisión si te registras. DataForSEO aparece porque son los datos masivos de SERP/keywords más baratos que encontramos, no porque sea necesario. No es un aval de la calidad de sus datos: la advertencia de frescura de abajo es real y es suya.
 
