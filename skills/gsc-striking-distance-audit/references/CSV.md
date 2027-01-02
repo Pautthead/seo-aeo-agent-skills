@@ -30,3 +30,13 @@ One row per opportunity, after grouping by canonical URL. Query variants (`grok 
 - A query whose HTML was not fetched.
 - A second row that proposes a new URL for a variant of a query already assigned.
 - A recommendation copied from last week's CSV without a new HTML fetch.
+
+## CTR top 10 header (exact, in this order)
+
+Used only when the CTR top 10 mode ran. Do not mix these columns into the striking-distance file.
+
+```
+URL,Posición,Impresiones,Clics,CTR,Title actual,Meta actual,Title propuesto,Meta propuesta
+```
+
+One row per canonical URL. `Title actual` and `Meta actual` are quoted from the live HTML. The two proposed columns are labelled proposals.

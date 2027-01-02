@@ -11,7 +11,7 @@ npx skills add Pautthead/seo-aeo-agent-skills
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Install](https://img.shields.io/badge/install-npx%20skills-8a2be2.svg)](https://www.npmjs.com/package/skills)
 [![API keys](https://img.shields.io/badge/API%20keys-none%20required-brightgreen.svg)](skills/)
-[![Skills](https://img.shields.io/badge/skills-5-orange.svg)](skills/)
+[![Skills](https://img.shields.io/badge/skills-6-orange.svg)](skills/)
 [![Release](https://img.shields.io/badge/release-v1.1.0-informational.svg)](https://github.com/Pautthead/seo-aeo-agent-skills/releases)
 
 > **Sponsors:** support this project or get featured at [fluyeporlaweb.com/sponsor](https://fluyeporlaweb.com/sponsor/).
@@ -29,7 +29,7 @@ Ask the agent:
 
 > Run `aeo-bot-access-audit` on https://fluyeporlaweb.com
 
-A real run on 2026-12-25, shortened. The full five reports are in [`examples/`](examples/).
+A real run on 2026-12-25, shortened. The worked reports are in [`examples/`](examples/).
 
 ```
 # Bot Access Audit — fluyeporlaweb.com
@@ -48,8 +48,9 @@ Sitemap: 172 URLs.
 | `aeo-citability-audit` | [examples/aeo-citability-audit-fluyeporlaweb.md](examples/aeo-citability-audit-fluyeporlaweb.md) |
 | `information-gain-analysis` | [examples/information-gain-analysis-fluyeporlaweb.md](examples/information-gain-analysis-fluyeporlaweb.md) |
 | `gsc-striking-distance-audit` | [examples/gsc-striking-distance-audit-fluyeporlaweb.md](examples/gsc-striking-distance-audit-fluyeporlaweb.md) |
+| `lost-url-redirect-audit` | [examples/lost-url-redirect-audit-fluyeporlaweb.md](examples/lost-url-redirect-audit-fluyeporlaweb.md) |
 
-## The five skills
+## The six skills
 
 | Skill | The question it answers | Needs keys? |
 |---|---|---|
@@ -58,6 +59,7 @@ Sitemap: 172 URLs.
 | [`aeo-citability-audit`](skills/aeo-citability-audit/SKILL.md) | Would this page survive being extracted and cited? | No |
 | [`information-gain-analysis`](skills/information-gain-analysis/SKILL.md) | What does this page know that the SERP does not? | No |
 | [`gsc-striking-distance-audit`](skills/gsc-striking-distance-audit/SKILL.md) | Which GSC queries in positions 10–30 deserve a content change? | No |
+| [`lost-url-redirect-audit`](skills/lost-url-redirect-audit/SKILL.md) | Which GSC pages with impressions now 404 or redirect to a generic hub? | No |
 
 These skills score the same pages for a second job: being **extracted, quoted and attributed** inside a synthesized answer.
 
@@ -103,7 +105,7 @@ The workflow exits 0. The report looks fine. Every number in it is a fact about 
 
 ---
 
-## The five skills in detail
+## The six skills in detail
 
 ### `seo-data-contract` — freshness and provenance before analysis
 
@@ -162,6 +164,12 @@ Two rules govern the scoring:
 ### `gsc-striking-distance-audit` — queries already in positions 10–30
 
 Takes a 28-day Search Console export, keeps average positions 10–30, fetches the live HTML, groups by canonical URL so two pages are not briefed for the same query, and writes a CSV (`Palabra clave`, `Posición`, `Impresiones`, `Clics`, `URL de la página objetivo`, `Recomendación de contenido`, `Contenido sugerido`, `Prioridad`). The band, the window and the priority cuts are judgement calls, labelled as such. A pasted CSV is enough.
+
+A second mode, CTR top 10, keeps positions 1–10 with at least 50 impressions and CTR under 1%, then proposes a title and meta rewrite that quotes a date and a concrete benefit already on the live page. Those three cuts are also judgement calls. Google may rewrite the title link and the snippet.
+
+### `lost-url-redirect-audit` — pages that still earn impressions and no longer serve the URL
+
+Crosses the GSC pages report for the last 28 days with a live HTTP check that records the first status, not only the final `200`. Keeps URLs that `404` or redirect onto a generic hub, and writes one action per URL: restore the page, point a specific `301` at an equivalent URL, or leave the current response. The 28-day window and the hub test are judgement calls. A pasted pages CSV is enough.
 
 ---
 
@@ -269,7 +277,7 @@ One asymmetry worth knowing: summarising fetchers (`web_fetch` and similar) **st
 
 ## Optional paid data — DataForSEO
 
-Nothing in this repo requires any of this. All five skills complete with zero credentials. This section exists because one gap — SERP rank data, for the two highest-ranked factors — has no free equivalent, and because the pricing here has a trap worth knowing about.
+Nothing in this repo requires any of this. All six skills complete with zero credentials. This section exists because one gap — SERP rank data, for the two highest-ranked factors — has no free equivalent, and because the pricing here has a trap worth knowing about.
 
 This link is a referral link: we may earn a commission if you sign up. DataForSEO is listed because it is the cheapest bulk SERP/keyword data we found, not because it is required. It is not an endorsement of their data quality — the freshness caveat below is real and it is theirs.
 
